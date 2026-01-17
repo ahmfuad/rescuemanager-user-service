@@ -38,9 +38,10 @@ func createTables(db *sql.DB) {
 	CREATE TABLE IF NOT EXISTS users (
 		user_id VARCHAR(255) PRIMARY KEY,
 		role VARCHAR(50) NOT NULL CHECK (role IN ('volunteer', 'victim', 'authority', 'ngo')),
-		name VARCHAR(255) NOT NULL,
+		profile_name VARCHAR(255) NOT NULL,
 		phone VARCHAR(20),
-		email VARCHAR(255),
+		email VARCHAR(255) UNIQUE,
+		password VARCHAR(255),
 		latitude DECIMAL(10, 8),
 		longitude DECIMAL(11, 8),
 		location_updated_at TIMESTAMP,
@@ -53,6 +54,7 @@ func createTables(db *sql.DB) {
 	CREATE INDEX IF NOT EXISTS idx_users_location ON users(latitude, longitude);
 	CREATE INDEX IF NOT EXISTS idx_users_role ON users(role);
 	CREATE INDEX IF NOT EXISTS idx_users_status ON users(status);
+	CREATE INDEX IF NOT EXISTS idx_users_email ON users(email);
 	`
 
 	if _, err := db.Exec(schema); err != nil {
@@ -116,7 +118,7 @@ func insertSampleData(db *sql.DB) {
 
 	for _, user := range sampleUsers {
 		query := `
-		INSERT INTO users (user_id, role, name, phone, email, latitude, longitude, status, trust_score)
+		INSERT INTO users (user_id, role, profile_name, phone, email, latitude, longitude, status, trust_score)
 		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
 		ON CONFLICT (user_id) DO NOTHING
 		`
