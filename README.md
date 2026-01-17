@@ -46,7 +46,7 @@ PUT    /api/users/:userId              - Update user profile
 - `victim` - People requesting help
 - `authority` - Government/emergency officials
 - `ngo` - NGO coordinators
-
+- `dummy` - new dummy
 ## Database Schema
 
 ```sql

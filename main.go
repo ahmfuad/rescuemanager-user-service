@@ -12,6 +12,9 @@ import (
 
 func main() {
 	// Load configuration
+	// Load configuration
+	// Load configuration
+
 	cfg := config.LoadConfig()
 
 	// Initialize database
